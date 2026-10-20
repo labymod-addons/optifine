@@ -80,6 +80,16 @@
     {
       "game_version": "1.21.11",
       "of_version": "HD_U_J9"
+    },
+    {
+      "game_version": "26.1.2",
+      "of_version": "HD_U_K1_pre2",
+      "preview": true
+    },
+    {
+      "game_version": "26.2",
+      "of_version": "HD_U_K2_pre5",
+      "preview": true
     }
   ]
 }
