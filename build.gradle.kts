@@ -1,10 +1,6 @@
 import com.diffplug.spotless.LineEnding
-import com.google.gson.GsonBuilder
-import com.google.gson.annotations.SerializedName
-import net.labymod.labygradle.common.extension.model.GameVersion
 import net.labymod.labygradle.common.extension.model.labymod.ReleaseChannel
 import net.labymod.labygradle.common.extension.model.labymod.ReleaseChannels
-import java.nio.file.Files
 
 plugins {
     id("net.labymod.labygradle")
@@ -22,7 +18,7 @@ labyMod {
 
     minecraft {
         registerVersion(versions.toTypedArray()) {
-            useOptiFine(true)
+            installOptiFine()
 
             val file = file("./game-runner/src/${this.sourceSetName}/resources/optifine-${versionId}.accesswidener");
             accessWidener(file)
@@ -35,32 +31,6 @@ labyMod {
         author = "sp614x"
         version = rootProject.version.toString()
         releaseChannel = ReleaseChannels.SNAPSHOT
-    }
-}
-
-fun GameVersion.useOptiFine(enabled: Boolean) {
-    if (!enabled) {
-        return
-    }
-
-    val extra = project.extra
-    val versionManifest: OptiVersionManifest
-    val gson = GsonBuilder().create()
-    if (!extra.has("of-cache")) {
-
-        val file = rootProject.file("./core/src/main/resources/assets/optifine/versions.json")
-        if (!file.exists()) {
-            println("Failed to find versions.json")
-            return
-        }
-
-        versionManifest = Files.newBufferedReader(file.toPath()).use { gson.fromJson(it, OptiVersionManifest::class.java) }
-        extra["of-cache"] = gson.toJson(versionManifest)
-    } else {
-        versionManifest = gson.fromJson(extra.get("of-cache") as String, OptiVersionManifest::class.java)
-    }
-    versionManifest.findVersion(versionId)?.apply {
-        optiFineVersion.set(this.ofVersion.trim())
     }
 }
 
@@ -85,17 +55,3 @@ subprojects {
         }
     }
 }
-
-data class OptiVersionManifest(val versions: List<OptiFineVersion>) {
-
-    fun findVersion(gameVersion: String): OptiFineVersion? {
-        return versions.find { it.gameVersion == gameVersion }
-    }
-
-}
-
-data class OptiFineVersion(
-        @SerializedName("game_version") val gameVersion: String,
-        @SerializedName("of_version") val ofVersion: String,
-        @SerializedName("preview") val preview: Boolean
-)
