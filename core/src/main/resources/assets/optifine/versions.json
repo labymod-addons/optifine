@@ -90,6 +90,10 @@
       "game_version": "26.2",
       "of_version": "HD_U_K2_pre5",
       "preview": true
+    },
+    {
+      "game_version": "26.3",
+      "of_version": "HD_U_K3"
     }
   ]
 }
